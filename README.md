@@ -14,14 +14,19 @@ tasks run on the main loop's core (`LOOP_TASK_CORE` of `esp32`, from esphome-esp
 ## Quick start
 Chips: ESP32, ESP32-S2, ESP32-S3, ESP32-P4
 
-Needs: [esphome-esp32-platform](https://github.com/p1ngb4ck/esphome-esp32-platform) (`LOOP_TASK_CORE` of `esp32`)
+Needs: [esphome-esp32-platform](https://github.com/p1ngb4ck/esphome-esp32-platform) (`LOOP_TASK_CORE` of `esp32`),
+[esphome-esp-video](https://github.com/p1ngb4ck/esphome-esp-video) (`media_player`: the audio device's format
+resolved before it is inherited)
 
 ```yaml
 external_components:
   - source: github://p1ngb4ck/esphome-audio@main
-    components: [audio, audio_dac, es8311, es8388, i2s_audio, mixer, resampler, router, speaker, speaker_source]
+    components: [audio, audio_dac, es8311, es8388, i2s_audio, mixer, resampler, router, speaker, speaker_source,
+                 speaker_media_player_base]
   - source: github://p1ngb4ck/esphome-esp32-platform@main
     components: [esp32]
+  - source: github://p1ngb4ck/esphome-esp-video@main
+    components: [media_player]
 i2s_audio:
   - {id: i2s_bus, i2s_lrclk_pin: GPIO10, i2s_bclk_pin: GPIO12}
 speaker:
@@ -69,16 +74,16 @@ Components (folder on `main` - options):
 - [`speaker`][c-speaker] - [eight channels][o-ch], [other changes][o-other]
 - [`speaker_source`][c-speaker_source] - [eight channels][o-ch]
 
-[c-audio]: https://github.com/p1ngb4ck/esphome-audio/tree/main/esphome/components/audio
-[c-audio_dac]: https://github.com/p1ngb4ck/esphome-audio/tree/main/esphome/components/audio_dac
-[c-es8311]: https://github.com/p1ngb4ck/esphome-audio/tree/main/esphome/components/es8311
-[c-es8388]: https://github.com/p1ngb4ck/esphome-audio/tree/main/esphome/components/es8388
-[c-i2s_audio]: https://github.com/p1ngb4ck/esphome-audio/tree/main/esphome/components/i2s_audio
-[c-mixer]: https://github.com/p1ngb4ck/esphome-audio/tree/main/esphome/components/mixer
-[c-resampler]: https://github.com/p1ngb4ck/esphome-audio/tree/main/esphome/components/resampler
-[c-router]: https://github.com/p1ngb4ck/esphome-audio/tree/main/esphome/components/router
-[c-speaker]: https://github.com/p1ngb4ck/esphome-audio/tree/main/esphome/components/speaker
-[c-speaker_source]: https://github.com/p1ngb4ck/esphome-audio/tree/main/esphome/components/speaker_source
+[c-audio]: https://github.com/p1ngb4ck/esphome-audio/tree/main/components/audio
+[c-audio_dac]: https://github.com/p1ngb4ck/esphome-audio/tree/main/components/audio_dac
+[c-es8311]: https://github.com/p1ngb4ck/esphome-audio/tree/main/components/es8311
+[c-es8388]: https://github.com/p1ngb4ck/esphome-audio/tree/main/components/es8388
+[c-i2s_audio]: https://github.com/p1ngb4ck/esphome-audio/tree/main/components/i2s_audio
+[c-mixer]: https://github.com/p1ngb4ck/esphome-audio/tree/main/components/mixer
+[c-resampler]: https://github.com/p1ngb4ck/esphome-audio/tree/main/components/resampler
+[c-router]: https://github.com/p1ngb4ck/esphome-audio/tree/main/components/router
+[c-speaker]: https://github.com/p1ngb4ck/esphome-audio/tree/main/components/speaker
+[c-speaker_source]: https://github.com/p1ngb4ck/esphome-audio/tree/main/components/speaker_source
 
 Branches:
 - [main][b-main] (the whole topic)
@@ -254,8 +259,11 @@ Echo cancellation is Espressif's esp-sr AEC. Everyone this project builds on:
 
 ## Branch structure
 
-Each `pr/` branch holds one part of this topic on top of upstream and says in its `BRANCH.md` what it is based on.
-`main` holds all of them.
+Every branch holds only this topic's components in `components/` (for `external_components`); the ESPHome core and
+every other component come from the installed ESPHome or from the topic repos named above. Each `pr/` branch holds
+one part of this topic and says in its `BRANCH.md` what it is based on; `main` holds all of them. The `esp32` part of
+`pr/audio-tasks-loop-core` is in esphome-esp32-platform, the `media_player` part of the resampler branches in
+esphome-esp-video.
 
 | Branch | Based on |
 |---|---|
