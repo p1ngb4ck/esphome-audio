@@ -140,7 +140,7 @@ that plays on several outputs and one microphone fed by several sources - both s
 Assistant - echo cancellation for calls, an amplifier enable pin, codec options (ES8311 volume range and echo
 reference, ES8388), and the media player's pipeline ending cleanly at the end of a file.
 
-Base: ESPHome `dev` at `994a87176f`.
+Base: ESPHome `dev` at `d09d54a773`.
 
 ## Examples
 
@@ -206,7 +206,7 @@ modes, eight channels, `i2s_audio` enable pin and pins from the NVS, ES8311 volu
 
 ## Branches
 
-One branch per change; `main` contains every branch. Base: ESPHome `dev` at `994a87176f`.
+One branch per change; `main` contains every branch. Base: ESPHome `dev` at `d09d54a773`.
 Per branch: change; chips; needs. "ESP32" as chips: every ESP32 variant (ESP32, ESP32-S2, ESP32-S3, ESP32-P4).
 
 - `pr/audio-aac-eight-channels`: the AAC decoder, `.ogg` as Opus, the re-vendored `speaker_media_player_base`, up to
